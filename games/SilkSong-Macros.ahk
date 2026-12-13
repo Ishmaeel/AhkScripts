@@ -7,21 +7,39 @@ MouseMove, 18000, 18000 , 0, R
 
 #IfWinActive ahk_exe Hollow Knight Silksong.exe
 
-i::ShowInventory()
+i::RunMacro("ShowInventory")
 
-1::FireToolOne()
+1::RunMacro("FireToolOne")
 
-2::FireToolTwo()
+2::RunMacro("FireToolTwo")
 
-F10::ShowHud()
+F10::RunMacro("ShowHud")
 
-F11::HideHud()
-   
-PgDn::Elegy()
+F11::RunMacro("HideHud")
 
-PgUp::SilkSoar()
+PgDn::RunMacro("Elegy")
 
-Home::Summon()
+PgUp::RunMacro("SilkSoar")
+
+Home::RunMacro("Summon")
+
+RunMacro(name)
+{
+    static busy := false
+
+    if (busy)
+        return
+
+    busy := true
+    try
+    {
+        Func(name).Call()
+    }
+    finally
+    {
+        busy := false
+    }
+}
 
 SilkSoar()
 {

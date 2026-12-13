@@ -102,7 +102,7 @@ SendAction(key)
     Sleep 100
     Send {%key% up}
     Sleep 100
-    Send {E up}}
+    Send {E up}
 }
 
 DoSendAll(keys)
